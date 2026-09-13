@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Caelum Holdings Limited | 鐘錶奢侈品貿易</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0f0f0f',      // 墨黑
+                            deep: '#090909',
+                            primary: '#1f1f1f',
+                            gold: '#c9a227',
+                            accent: '#e8b4b8',     // 玫瑰金
+                            rose: '#d49a9f',
+                            light: '#faf8f6'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .glass-nav {
+            background: rgba(9, 9, 9, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(201, 162, 39, 0.3);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(9, 9, 9, 0.88), rgba(9, 9, 9, 0.75)), url('https://picsum.photos/id/341/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(201, 162, 39, 0.25);
+        }
+
+        .luxury-bg {
+            background-image: linear-gradient(rgba(9, 9, 9, 0.97), rgba(9, 9, 9, 0.94)),
+                linear-gradient(45deg, rgba(201, 162, 39, 0.05) 25%, transparent 25%, transparent 75%, rgba(201, 162, 39, 0.05) 75%),
+                linear-gradient(45deg, rgba(232, 180, 184, 0.04) 25%, transparent 25%, transparent 75%, rgba(232, 180, 184, 0.04) 75%);
+            background-size: 100% 100%, 80px 80px, 80px 80px;
+            background-position: 0 0, 0 0, 40px 40px;
+        }
+
+        .gold-text {
+            background: linear-gradient(90deg, #c9a227, #e8b4b8);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .serif-title { font-family: 'Cormorant Garamond', serif; }
+    </style>
+</head>
+<body class="bg-brand-light text-slate-700 antialiased overflow-x-hidden">
+
+    <!-- 頂部公告 -->
+    <div class="bg-brand-deep text-gold text-xs py-2 px-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <span><i class="fas fa-gem mr-2"></i>米蘭鐘錶展新品已抵港，會員尊享優先鑑賞。</span>
+            <span class="hidden md:block">尊貴客戶專線：94466382</span>
+        </div>
+    </div>
+
+    <!-- 導航 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-gradient-to-br from-brand-gold to-brand-accent rounded-xl flex items-center justify-center text-black text-xl shadow-lg shadow-gold/40">
+                    <i class="fas fa-stopwatch"></i>
+                </div>
+                <div class="text-white">
+                    <h1 class="font-bold text-lg leading-tight font-display tracking-widest">Caelum Holdings</h1>
+                    <p class="text-[10px] tracking-[0.3em] text-gold uppercase">Luxury Timepieces</p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex space-x-8 text-white text-sm font-medium">
+                <a href="#home" class="hover:text-gold transition">首頁</a>
+                <a href="#about" class="hover:text-gold transition">關於我們</a>
+                <a href="#collections" class="hover:text-gold transition">臻選系列</a>
+                <a href="#services" class="hover:text-gold transition">尊尚服務</a>
+                <a href="#contact" class="hover:text-gold transition">聯絡我們</a>
+            </div>
+
+            <a href="#contact" class="hidden md:inline-block px-6 py-2.5 bg-gradient-to-r from-brand-gold to-brand-accent text-black font-bold rounded-full hover:opacity-90 transition duration-300 text-sm shadow-lg shadow-gold/30">
+                預約鑑賞
+            </a>
+
+            <button class="md:hidden text-white text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="home" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center mt-16">
+            <div class="text-white">
+                <span class="inline-block py-1 px-4 bg-gold/15 border border-gold/50 rounded-full text-gold text-sm mb-6 tracking-[0.25em] reveal">TIMELESS ELEGANCE</span>
+                <h2 class="text-4xl md:text-6xl font-black mb-6 leading-tight font-display reveal" style="transition-delay: 100ms;">
+                    收藏時間，<br><span class="gold-text">鑑賞永恆</span>
+                </h2>
+                <p class="text-lg text-gray-200 mb-10 leading-relaxed reveal" style="transition-delay: 200ms;">
+                    Caelum Holdings Limited 是香港頂尖的鐘錶與奢侈品貿易商，代理及經銷瑞士、德國及日本頂級腕錶品牌，為收藏家與鑑賞家提供私密的藏品交流平台。
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 reveal" style="transition-delay: 300ms;">
+                    <a href="#collections" class="px-8 py-4 bg-gradient-to-r from-brand-gold to-brand-accent text-black font-bold rounded-lg hover:opacity-90 transition shadow-lg shadow-gold/30">
+                        瀏覽臻選系列 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg font-bold hover:bg-white/20 transition">
+                        預約私人鑑賞
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:block reveal" style="transition-delay: 200ms;">
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 shadow-2xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="font-bold text-white"><i class="fas fa-crown text-gold mr-2"></i>本月焦點藏品</h4>
+                        <span class="text-xs text-gold px-3 py-1 bg-gold/10 rounded-full">CURATED</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+                            <i class="fas fa-stopwatch text-xl text-accent"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-white">瑞士陀飛輪腕錶</p>
+                                <p class="text-xs text-gray-200">18K 玫瑰金 · 手動上鏈</p>
+                            </div>
+                            <span class="text-xs text-gold">限量 8 枚</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+                            <i class="fas fa-hourglass-half text-xl text-accent"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-white">萬年曆複雜功能</p>
+                                <p class="text-xs text-gray-200">鉑金錶殼 · 雙逆跳顯示</p>
+                            </div>
+                            <span class="text-xs text-gold">編號 017</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+                            <i class="fas fa-gem text-xl text-accent"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-white">高級珠寶腕錶</p>
+                                <p class="text-xs text-gray-200">滿鑲鑽石 · 宮廷工藝</p>
+                            </div>
+                            <span class="text-xs text-gold">鑒賞品</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-200 mt-5"><i class="fas fa-shield-halved text-gold mr-1"></i>全部藏品經瑞士原廠認證，附國際保卡</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- 數據統計 -->
+    <section class="py-10 bg-white relative -mt-10 z-20 shadow-xl rounded-t-3xl mx-4 md:mx-10">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="reveal">
+                <div class="font-display text-4xl font-bold text-brand-gold mb-2 counter" data-target="35">0</div>
+                <div class="text-gray-500 text-sm">+ 頂級品牌代理</div>
+            </div>
+            <div class="reveal" style="transition-delay: 100ms;">
+                <div class="font-display text-4xl font-bold text-brand-accent mb-2 counter" data-target="5000">0</div>
+                <div class="text-gray-500 text-sm">+ 臻品交易紀錄</div>
+            </div>
+            <div class="reveal" style="transition-delay: 200ms;">
+                <div class="font-display text-4xl font-bold text-brand-gold mb-2 counter" data-target="20">0</div>
+                <div class="text-gray-500 text-sm">年收藏市場深耕</div>
+            </div>
+            <div class="reveal" style="transition-delay: 300ms;">
+                <div class="font-display text-4xl font-bold text-brand-accent mb-2 counter" data-target="100">0</div>
+                <div class="text-gray-500 text-sm">% 正品保證承諾</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 關於我們 -->
+    <section id="about" class="py-20 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative reveal">
+                    <img src="https://picsum.photos/id/379/800/600" alt="腕錶鑑賞" class="rounded-2xl shadow-2xl z-10 relative">
+                    <div class="absolute -bottom-8 -right-8 bg-gradient-to-br from-brand-gold to-brand-accent text-black px-8 py-6 rounded-2xl shadow-xl">
+                        <p class="font-display font-bold text-3xl">20</p>
+                        <p class="text-sm">年奢品貿易經驗</p>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 reveal">
+                    <h3 class="text-brand-gold font-bold tracking-[0.3em] uppercase mb-3">關於Caelum Holdings Limited</h3>
+                    <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-6 leading-snug serif-title">以時間為證，<br>以信譽為金</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Caelum Holdings Limited 創立於 2006 年，旗艦店位於 Rm 70 7/F WOON LEE COMM BLDG 7-9 AUSTIN AVE 香港中環，是區內備受信賴的鐘錶奢侈品貿易商。
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        我們專注瑞士高級腕錶及珠寶的進出口貿易，與歐洲多個家族工坊保持直接合作，並提供二手臻品鑑定、估值、託管及回購等全方位收藏服務，為每一位客戶把關真偽與價值。
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-gold mr-2"></i> 瑞士原廠授權</div>
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-gold mr-2"></i> 國際鑒定師團隊</div>
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-gold mr-2"></i> 香港鐘錶業總會會員</div>
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-gold mr-2"></i> 全額保險託管</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 臻選系列 -->
+    <section id="collections" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold font-bold tracking-[0.3em]">COLLECTIONS</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mt-3 mb-4 serif-title">臻選系列</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">六大藏品類別，滿足不同品味的收藏需求。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">複雜功能腕錶</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        陀飛輪、萬年曆及三問腕錶，瑞士頂級製錶工藝臻品。
+                    </p>
+                    <a href="#contact" class="text-brand-gold text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">高級珠寶</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        鑽石、彩色寶石及翡翠首飾，附國際權威證書。
+                    </p>
+                    <a href="#contact" class="text-brand-gold text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-rotate-left"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">古董珍藏</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        上世紀經典腕錶與懷錶，經過專業修復與認證。
+                    </p>
+                    <a href="#contact" class="text-brand-gold text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-droplet"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">潛水運動系列</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        專業潛水錶與運動計時錶，堅固耐用兼具收藏價值。
+                    </p>
+                    <a href="#contact" class="text-brand-gold text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-feather"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">鋼筆與配飾</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        限量鋼筆、袖扣及皮具，與腕錶相得益彰的品味之選。
+                    </p>
+                    <a href="#contact" class="text-brand-gold text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-dark rounded-2xl transition-all duration-300 reveal text-white" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-gold/20 text-gold rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-vault"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">私人洽購</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed mb-4">
+                        為重要客戶全球尋覓心儀藏品，全程保密、專業盡責。
+                    </p>
+                    <a href="#contact" class="text-gold text-sm font-semibold hover:underline">委託尋覓 &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 尊尚服務 -->
+    <section id="services" class="py-20 luxury-bg text-white relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-gold font-bold tracking-[0.3em]">CONCIERGE SERVICES</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3 mb-4 serif-title">尊尚服務</h2>
+                <p class="text-gray-300 max-w-xl mx-auto">貫穿收藏全程的專業服務，守護您的每一件珍品。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal">
+                    <div class="w-16 h-16 bg-gold/15 text-gold rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">專業鑒定</h4>
+                    <p class="text-gray-200 text-sm">國際認證鑒定師出具權威鑒定報告</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-gold/15 text-gold rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-scale-balanced"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">估值服務</h4>
+                    <p class="text-gray-200 text-sm">市場數據為本的專業估值與保險建議</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-gold/15 text-gold rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-rotate"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">回購託管</h4>
+                    <p class="text-gray-200 text-sm">藏品託管、保養及安心回購安排</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal" style="transition-delay: 300ms;">
+                    <div class="w-16 h-16 bg-gold/15 text-gold rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-wrench"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">專業保養</h4>
+                    <p class="text-gray-200 text-sm">瑞士技師主理洗油、拋光與機芯維修</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 流程 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-bold text-brand-dark serif-title">鑑賞合作流程</h2>
+                <p class="text-gray-500 mt-2">尊享私密、專業的藏品交流體驗</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <div class="hidden md:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-gold/30"></div>
+
+                <div class="text-center reveal">
+                    <div class="w-24 h-24 bg-brand-light mx-auto rounded-full flex items-center justify-center border-4 border-brand-gold shadow-lg mb-6">
+                        <i class="fas fa-calendar-check text-3xl text-brand-gold"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">1. 預約鑑賞</h4>
+                    <p class="text-gray-500 text-sm px-4">專屬顧問安排私人鑑賞。</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 100ms;">
+                    <div class="w-24 h-24 bg-brand-light mx-auto rounded-full flex items-center justify-center border-4 border-brand-gold shadow-lg mb-6">
+                        <i class="fas fa-file-shield text-3xl text-brand-gold"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">2. 鑒定核驗</h4>
+                    <p class="text-gray-500 text-sm px-4">權威機構出具證書。</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 200ms;">
+                    <div class="w-24 h-24 bg-brand-light mx-auto rounded-full flex items-center justify-center border-4 border-brand-gold shadow-lg mb-6">
+                        <i class="fas fa-handshake text-3xl text-brand-gold"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">3. 交易結算</h4>
+                    <p class="text-gray-500 text-sm px-4">安全支付與保險交付。</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 300ms;">
+                    <div class="w-24 h-24 bg-brand-deep mx-auto rounded-full flex items-center justify-center border-4 border-brand-accent shadow-lg mb-6">
+                        <i class="fas fa-heart text-3xl text-brand-accent"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">4. 尊享服務</h4>
+                    <p class="text-gray-500 text-sm px-4">終身保養與收藏建議。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- 收藏家心聲 -->
+    <section class="py-20 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold font-bold tracking-[0.3em]">TESTIMONIALS</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mt-3 mb-4 serif-title">收藏家心聲</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">聽聽鑑賞家對我們服務的評價。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-2xl shadow-lg p-8 reveal">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-full flex items-center justify-center text-xl font-bold">張</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">張先生</h4>
+                            <p class="text-sm text-gray-500">私人收藏家 · 香港</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">「鑑定要非常專業，每次交易都附完整證書。私人洽購服務幫我找到了一枚難得的古董百達翡麗。」</p>
+                    <div class="text-amber-400 text-sm">★★★★★</div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-8 reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-full flex items-center justify-center text-xl font-bold">T</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">Takeshi Yamamoto</h4>
+                            <p class="text-sm text-gray-500">Yamamoto Collection · Tokyo</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">「回購流程透明，估值合理。託管服務讓我的藏品得到最好的保養，非常值得信賴。」</p>
+                    <div class="text-amber-400 text-sm">★★★★★</div>
+                </div>
+                <div class="bg-white rounded-2xl shadow-lg p-8 reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-4 mb-5">
+                        <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-full flex items-center justify-center text-xl font-bold">林</div>
+                        <div>
+                            <h4 class="font-bold text-gray-800">林太太</h4>
+                            <p class="text-sm text-gray-500">企業家 · 深圳</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed mb-4">「私人鑑賞體驗非常尊貴，顧問專業又有耐心。買到的珠寶腕錶做工精美，家人非常喜歡。」</p>
+                    <div class="text-amber-400 text-sm">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 尊尚增值服務 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold font-bold tracking-[0.3em]">EXCLUSIVE</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mt-3 mb-4 serif-title">會員專屬禮遇</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">為尊貴會員提供全方位的收藏支援。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="p-6 bg-brand-light rounded-2xl border border-gray-100 text-center reveal">
+                    <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fas fa-vault"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">保險託管</h4>
+                    <p class="text-gray-500 text-sm">專業保險箱存放，全額保險覆蓋。</p>
+                </div>
+                <div class="p-6 bg-brand-light rounded-2xl border border-gray-100 text-center reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fas fa-plane"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">全球配送</h4>
+                    <p class="text-gray-500 text-sm">武裝押運與國際保險速遞服務。</p>
+                </div>
+                <div class="p-6 bg-brand-light rounded-2xl border border-gray-100 text-center reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fas fa-calendar-star"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">優先鑑賞</h4>
+                    <p class="text-gray-500 text-sm">新品到港優先通知與私人鑑賞。</p>
+                </div>
+                <div class="p-6 bg-brand-light rounded-2xl border border-gray-100 text-center reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-gold/15 text-brand-gold rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h4 class="font-bold text-gray-800 mb-2">禮品定制</h4>
+                    <p class="text-gray-500 text-sm">企業禮品與紀念品定制採購服務。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-gradient-to-r from-brand-deep to-brand-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 30% 40%, #c9a227 2px, transparent 2px); background-size: 30px 30px;"></div>
+        <div class="container mx-auto px-6 text-center relative z-10 text-white">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 serif-title">以時間，成就品味人生</h2>
+            <p class="text-xl text-gray-100 mb-10">預約私人鑑賞時段，尊享一對一藏品顧問服務。</p>
+            <a href="#contact" class="inline-block px-10 py-4 bg-gradient-to-r from-brand-gold to-brand-accent text-black font-bold rounded-full shadow-xl hover:opacity-90 transform hover:scale-105 transition duration-300">
+                預約鑑賞
+            </a>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer id="contact" class="bg-brand-deep text-gray-200 pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <h3 class="font-bold text-white text-2xl mb-6 font-display">Caelum Holdings Limited</h3>
+                    <p class="mb-6 text-sm leading-relaxed">
+                        Caelum Holdings Limited，以時間淬煉的專業，服務每一位品味鑑賞家。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-gold hover:text-black transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-gold hover:text-black transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-gold hover:text-black transition"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">快速連結</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#home" class="hover:text-gold transition">首頁</a></li>
+                        <li><a href="#about" class="hover:text-gold transition">關於我們</a></li>
+                        <li><a href="#collections" class="hover:text-gold transition">臻選系列</a></li>
+                        <li><a href="#services" class="hover:text-gold transition">尊尚服務</a></li>
+                        <li><a href="#" class="hover:text-gold transition">收藏家專區</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">聯絡方式</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-gold"></i>
+                            <span>Rm 70 7/F WOON LEE COMM BLDG 7-9 AUSTIN AVE</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-gold"></i>
+                            <a href="mailto:contact@caelumholdingshk.com" class="hover:text-white transition">contact@caelumholdingshk.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-gold"></i>
+                            <a href="tel:94466382" class="hover:text-white transition text-lg font-bold">94466382</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-globe mr-3 text-gold"></i>
+                            <span>caelumholdingshk.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">預約鑑賞</h4>
+                    <form onsubmit="event.preventDefault(); alert('感謝您的預約，專屬顧問會於1個工作天內與您聯絡！');" class="space-y-3">
+                        <input type="text" placeholder="您的稱呼" class="w-full bg-white/5 border border-white/10 rounded py-3 px-4 text-white focus:ring-2 focus:ring-gold outline-none text-sm">
+                        <input type="text" placeholder="感興趣的藏品" class="w-full bg-white/5 border border-white/10 rounded py-3 px-4 text-white focus:ring-2 focus:ring-gold outline-none text-sm">
+                        <textarea placeholder="備註（預算、品牌偏好等）" rows="3" class="w-full bg-white/5 border border-white/10 rounded py-3 px-4 text-white focus:ring-2 focus:ring-gold outline-none text-sm"></textarea>
+                        <button type="submit" class="w-full bg-gradient-to-r from-brand-gold to-brand-accent text-black font-bold py-3 rounded hover:opacity-90 transition">提交預約</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 Caelum Holdings Limited 版權所有</p>
+                <div class="mt-4 md:mt-0 space-x-6">
+                    <a href="#" class="hover:text-gold">私隱政策</a>
+                    <a href="#" class="hover:text-gold">真品保證</a>
+                    <a href="#" class="hover:text-gold">條款及細則</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#home" id="backToTop" class="fixed bottom-8 right-8 bg-gradient-to-r from-brand-gold to-brand-accent text-black w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform translate-y-20 transition-all duration-300 z-40 hover:opacity-90">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'py-2');
+                navbar.classList.remove('py-5');
+                backToTop.classList.remove('translate-y-20');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-2');
+                navbar.classList.add('py-5');
+                backToTop.classList.add('translate-y-20');
+            }
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.querySelector('.counter') && !entry.target.dataset.counted) {
+                        startCounters(entry.target);
+                        entry.target.dataset.counted = true;
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function startCounters(section) {
+            const counters = section.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        document.querySelector('.fa-bars')?.parentElement?.addEventListener('click', () => {
+            alert('移動端菜單點擊 (此處可擴展側邊欄邏輯)');
+        });
+    </script>
+</body>
+</html>
